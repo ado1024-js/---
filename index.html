@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>양정고 탐험 RPG · 오픈월드 학교 맵</title>
+<title>양정고등학교 탐방</title>
 <style>
   :root {
     --ink: #1f2937;
@@ -714,7 +714,7 @@
     <div class="group">
       <div class="pill-badge brand-pill">
         <span class="brand-icon">🏫</span>
-        <span>양정고 탐험 RPG</span>
+        <span>양정고등학교 탐방</span>
       </div>
       <div class="pill-badge loc-pill">
         <span class="loc-dot"></span>
@@ -879,7 +879,7 @@
           <li><b>상호작용:</b> 계단, 파란 연결문(옆 건물), 운동장 유리문, E/V, NPC, 주요 사물 앞에서 <b>E키</b> (또는 화면 하단 노란 버튼 클릭)</li>
           <li><b>교실 출입:</b> 교실과 특별실 문은 열려 있어서 복도에서 바로 걸어 들어갈 수 있어요!</li>
           <li><b>운동장 가는 법:</b> 본관 <b>3층 중앙 계단</b>에서 위로 올라가거나 <b>4층 중앙 계단</b>에서 내려가면 나오는 <b>3층~4층 계단참</b> 북쪽 유리문에서 E를 누르세요!</li>
-          <li><b>옆 건물(별관) 가는 법:</b> 본관 1~4층 <b>왼쪽 화장실 옆 서편 계단</b>의 파란 양개문으로 건너가세요! (4층 연결문은 <b>登龍門</b> 현판이 붙어 있어요!)</li>
+          <li><b>옆 건물(별관) 가는 법:</b> 본관 1~4층 <b>왼쪽 화장실 앞 복도 끝의 서편 계단</b>에서 파란 양개문으로 건너가세요! (4층 연결문은 <b>登龍門</b> 현판이 붙어 있어요!)</li>
           <li><b>지하 매점 가는 법:</b> 본관 <b>1층 오른쪽(동편) 계단</b>에서 아래로 내려가세요!</li>
           <li><b>학교 구조 퀴즈:</b> 1층 정문에서 E를 눌러 3분 동안 도전하세요. 정답마다 10점이며 최고 점수는 이 기기에 저장됩니다.</li>
           <li><b>미니맵:</b> 우측 하단의 <b>지도 열기</b> 또는 M 키를 누르면 현재 층의 큰 지도가 열리고 각 교실·시설 이름을 볼 수 있어요.</li>
@@ -2099,54 +2099,59 @@
     );
 
     const rSoc = makeBoxRoom(f2, {
-      x: 2, y: 3, w: 8, h: 5, floor: T.CLASS, label: '사회교과실',
+      x: 14, y: 3, w: 8, h: 5, floor: T.CLASS, label: '사회교과실',
       doorSide: 'none', noSign: true
     });
     furnishClassroom(f2, rSoc, '사회 탐구 수업이 열리는 교과실이에요.');
-    f2.tiles[5][9] = T.CLASS;
-    f2.tiles[6][9] = T.CLASS;
-    f2.signs.push({ x: 6, y: 4.1, text: '사회교과실' });
+    f2.tiles[5][14] = T.CLASS;
+    f2.tiles[6][14] = T.CLASS;
+    f2.signs.push({ x: 18, y: 4.1, text: '사회교과실' });
 
     const rEng1 = makeBoxRoom(f2, {
-      x: 2, y: 7, w: 8, h: 6, floor: T.CLASS, label: '영어교과실 1',
+      x: 14, y: 7, w: 8, h: 6, floor: T.CLASS, label: '영어교과실 1',
       doorSide: 'none', noSign: true
     });
     furnishClassroom(f2, rEng1, '영어 교과실 1이에요.');
-    f2.tiles[9][9] = T.CLASS;
-    f2.tiles[10][9] = T.CLASS;
-    f2.signs.push({ x: 6, y: 8.1, text: '영어교과실 1' });
+    f2.tiles[9][14] = T.CLASS;
+    f2.tiles[10][14] = T.CLASS;
+    f2.signs.push({ x: 18, y: 8.1, text: '영어교과실 1' });
 
     fillRect(f2, 10, 3, 4, 10, T.GRANITE);
     f2.zones.push({ x: 10, y: 3, w: 4, h: 10, label: '서편 연결 복도' });
+    fillRect(f2, 2, 3, 8, 5, T.GRANITE);
+    f2.zones.push({ x: 2, y: 3, w: 8, h: 5, label: '서편 복도' });
 
     const rWC2W = makeBoxRoom(f2, {
-      x: 13, y: 17, w: 9, h: 5, floor: T.RESTROOM, label: '남·여 교직원 화장실',
-      subLabel: '서편', doorSide: 'north', doorX: 18, noSign: true
+      x: 2, y: 8, w: 8, h: 5, floor: T.RESTROOM, label: '남·여 교직원 화장실',
+      subLabel: '서편', doorSide: 'south', noSign: true
     });
-    f2.signs.push({ x: 17, y: 18.2, text: '남·여 교직원 화장실', sub: '서편' });
+    f2.signs.push({ x: 6, y: 9.2, text: '남·여 교직원 화장실', sub: '서편' });
     furnishRestroom(f2, rWC2W);
 
     // Huge Faculty Room (교무실) with department desks!
-    const rFac = makeBoxRoom(f2, { x: 16, y: 3, w: 16, h: 10, floor: T.OFFICE, label: '교무실', subLabel: '교감실 · 각 부서 통합' });
+    const rFac = makeBoxRoom(f2, { x: 22, y: 3, w: 16, h: 10, floor: T.OFFICE, label: '교무실', subLabel: '교감실 · 각 부서 통합' });
     const deptLabels = ['환경문화·생활안전', '교육정보·연구·학년부', '교육과정·진학·교감실·교무기획'];
-    for (let dx = 18; dx <= 29; dx += 3) {
-      addProp(f2, dx, 5, 'office_desk', true, `교무실 (${deptLabels[Math.floor((dx-18)/4)] || '교무부'}) 선생님 자리예요.`);
+    for (let dx = 24; dx <= 35; dx += 3) {
+      addProp(f2, dx, 5, 'office_desk', true, `교무실 (${deptLabels[Math.floor((dx-24)/4)] || '교무부'}) 선생님 자리예요.`);
       addProp(f2, dx, 8, 'office_desk', true);
     }
-    addProp(f2, 30, 4, 'printer', true);
-    addProp(f2, 17, 10, 'plant', true);
+    addProp(f2, 36, 4, 'printer', true);
+    addProp(f2, 23, 10, 'plant', true);
     f2.npcs.push({
-      x: 23, y: 7, dir: 'down', name: '담임 선생님', shirt: '#a78bfa', hair: '#2c1d13',
+      x: 29, y: 7, dir: 'down', name: '담임 선생님', shirt: '#a78bfa', hair: '#2c1d13',
       lines: ['노크는 잘 했니? 1학년 교실 번호가 바뀌어서 1-3~1-6반이 이 층 오른쪽에 있단다!']
     });
 
-    const rBroad = makeBoxRoom(f2, { x: 32, y: 3, w: 6, h: 10, floor: T.STUDY, label: '방송실' });
-    addProp(f2, 33, 5, 'office_desk', true, '점심시간 음악과 학교 방송을 송출하는 방송실이에요!');
-    addProp(f2, 35, 5, 'office_desk', true);
+    const rBroad = makeBoxRoom(f2, { x: 38, y: 3, w: 6, h: 10, floor: T.STUDY, label: '방송실' });
+    addProp(f2, 39, 5, 'office_desk', true, '점심시간 음악과 학교 방송을 송출하는 방송실이에요!');
+    addProp(f2, 41, 5, 'office_desk', true);
 
-    const rComp = makeBoxRoom(f2, { x: 38, y: 3, w: 6, h: 10, floor: T.LAB, label: '전산실' });
-    addProp(f2, 39, 5, 'office_desk', true, '학교 네트워크와 전산 장비를 관리하는 전산실이에요.');
-    addProp(f2, 41, 5, 'printer', true);
+    const rComp = makeBoxRoom(f2, {
+      x: 32, y: 17, w: 6, h: 5, floor: T.LAB, label: '전산실',
+      doorSide: 'north', doorX: 34
+    });
+    addProp(f2, 33, 19, 'office_desk', true, '학교 네트워크와 전산 장비를 관리하는 전산실이에요.');
+    addProp(f2, 35, 19, 'printer', true);
 
     // Central stairs
     addStair(f2, 46, 5, true, 'main_3', 46, 7, 'down', '↑ 본관 3층 중앙 계단');
@@ -2231,44 +2236,49 @@
     );
 
     const rSym2 = makeBoxRoom(f3, {
-      x: 2, y: 3, w: 8, h: 5, floor: T.CLASS, label: '공강실 2',
+      x: 14, y: 3, w: 8, h: 5, floor: T.CLASS, label: '공강실 2',
       doorSide: 'none', noSign: true
     });
     furnishClassroom(f3, rSym2, '소통하고 토의하는 공강실 2예요.');
-    f3.tiles[5][9] = T.CLASS;
-    f3.tiles[6][9] = T.CLASS;
-    f3.signs.push({ x: 6, y: 4.1, text: '공강실 2' });
+    f3.tiles[5][14] = T.CLASS;
+    f3.tiles[6][14] = T.CLASS;
+    f3.signs.push({ x: 18, y: 4.1, text: '공강실 2' });
 
     const rKor1 = makeBoxRoom(f3, {
-      x: 2, y: 7, w: 8, h: 6, floor: T.CLASS, label: '국어교과실 1',
+      x: 14, y: 7, w: 8, h: 6, floor: T.CLASS, label: '국어교과실 1',
       doorSide: 'none', noSign: true
     });
     furnishClassroom(f3, rKor1, '국어 교과실 1이에요.');
-    f3.tiles[9][9] = T.CLASS;
-    f3.tiles[10][9] = T.CLASS;
-    f3.signs.push({ x: 6, y: 8.1, text: '국어교과실 1' });
+    f3.tiles[9][14] = T.CLASS;
+    f3.tiles[10][14] = T.CLASS;
+    f3.signs.push({ x: 18, y: 8.1, text: '국어교과실 1' });
 
     fillRect(f3, 10, 3, 4, 10, T.GRANITE);
     f3.zones.push({ x: 10, y: 3, w: 4, h: 10, label: '서편 연결 복도' });
+    fillRect(f3, 2, 3, 8, 5, T.GRANITE);
+    f3.zones.push({ x: 2, y: 3, w: 8, h: 5, label: '서편 복도' });
 
     const rWC3W = makeBoxRoom(f3, {
-      x: 13, y: 17, w: 9, h: 5, floor: T.RESTROOM, label: '화장실',
-      doorSide: 'north', doorX: 18, noSign: true
+      x: 2, y: 8, w: 8, h: 5, floor: T.RESTROOM, label: '화장실',
+      subLabel: '서편', doorSide: 'south', noSign: true
     });
-    f3.signs.push({ x: 17, y: 18.2, text: '화장실', sub: '서편' });
+    f3.signs.push({ x: 6, y: 9.2, text: '화장실', sub: '서편' });
     furnishRestroom(f3, rWC3W);
 
-    const r21 = makeBoxRoom(f3, { x: 14, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-1반' });
+    const r21 = makeBoxRoom(f3, { x: 22, y: 3, w: 5, h: 10, floor: T.CLASS, label: '2-1반' });
     furnishClassroom(f3, r21);
-    const r22 = makeBoxRoom(f3, { x: 20, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-2반' });
+    const r22 = makeBoxRoom(f3, { x: 27, y: 3, w: 5, h: 10, floor: T.CLASS, label: '2-2반' });
     furnishClassroom(f3, r22);
-    const r23 = makeBoxRoom(f3, { x: 26, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-3반' });
+    const r23 = makeBoxRoom(f3, { x: 32, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-3반' });
     furnishClassroom(f3, r23);
-    const r24 = makeBoxRoom(f3, { x: 32, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-4반' });
+    const r24 = makeBoxRoom(f3, { x: 38, y: 3, w: 6, h: 10, floor: T.CLASS, label: '2-4반' });
     furnishClassroom(f3, r24);
-    const rCar1 = makeBoxRoom(f3, { x: 38, y: 3, w: 6, h: 10, floor: T.MINT, label: '진학지도실 1' });
-    addProp(f3, 39, 5, 'office_desk', true, '2학년 진학 상담이 진행되는 진학지도실 1이에요.');
-    addProp(f3, 41, 8, 'bookshelf', true);
+    const rCar1 = makeBoxRoom(f3, {
+      x: 14, y: 17, w: 9, h: 5, floor: T.MINT, label: '진학지도실 1',
+      doorSide: 'north', doorX: 18
+    });
+    addProp(f3, 15, 19, 'office_desk', true, '2학년 진학 상담이 진행되는 진학지도실 1이에요.');
+    addProp(f3, 19, 19, 'bookshelf', true);
 
     // Central stairs -> UP goes to 3.5F landing ("운동장 가는 길"!)
     addStair(f3, 46, 5, true, 'landing_35', 7, 13, 'up', '↑ 3~4층 계단참 (운동장 길 · 4층)');
@@ -2478,43 +2488,48 @@
     );
 
     const rSym3 = makeBoxRoom(f4, {
-      x: 2, y: 3, w: 8, h: 5, floor: T.CLASS, label: '공강실 3',
+      x: 14, y: 3, w: 8, h: 5, floor: T.CLASS, label: '공강실 3',
       subLabel: '수학교과실 2', doorSide: 'none', noSign: true
     });
     furnishClassroom(f4, rSym3);
-    f4.tiles[5][9] = T.CLASS;
-    f4.tiles[6][9] = T.CLASS;
-    f4.signs.push({ x: 6, y: 4.1, text: '공강실 3', sub: '수학교과실 2' });
+    f4.tiles[5][14] = T.CLASS;
+    f4.tiles[6][14] = T.CLASS;
+    f4.signs.push({ x: 18, y: 4.1, text: '공강실 3', sub: '수학교과실 2' });
     const rWee = makeBoxRoom(f4, {
-      x: 2, y: 7, w: 8, h: 6, floor: T.MINT, label: '상담실',
+      x: 14, y: 7, w: 8, h: 6, floor: T.MINT, label: '상담실',
       subLabel: 'Wee Class', doorSide: 'none', noSign: true
     });
-    f4.tiles[9][9] = T.MINT;
-    f4.tiles[10][9] = T.MINT;
-    f4.signs.push({ x: 6, y: 8.1, text: '상담실', sub: 'Wee Class' });
-    addProp(f4, 4, 9, 'sofa', true, '마음을 편안하게 나누는 Wee Class 상담실이에요.');
-    addProp(f4, 7, 10, 'conf_table', true);
+    f4.tiles[9][14] = T.MINT;
+    f4.tiles[10][14] = T.MINT;
+    f4.signs.push({ x: 18, y: 8.1, text: '상담실', sub: 'Wee Class' });
+    addProp(f4, 16, 9, 'sofa', true, '마음을 편안하게 나누는 Wee Class 상담실이에요.');
+    addProp(f4, 19, 10, 'conf_table', true);
     fillRect(f4, 10, 3, 4, 10, T.GRANITE);
     f4.zones.push({ x: 10, y: 3, w: 4, h: 10, label: '서편 연결 복도' });
+    fillRect(f4, 2, 3, 8, 5, T.GRANITE);
+    f4.zones.push({ x: 2, y: 3, w: 8, h: 5, label: '서편 복도' });
 
     const rWC4W = makeBoxRoom(f4, {
-      x: 13, y: 17, w: 9, h: 5, floor: T.RESTROOM, label: '화장실',
-      doorSide: 'north', doorX: 18, noSign: true
+      x: 2, y: 8, w: 8, h: 5, floor: T.RESTROOM, label: '화장실',
+      subLabel: '서편', doorSide: 'south', noSign: true
     });
-    f4.signs.push({ x: 17, y: 18.2, text: '화장실', sub: '서편' });
+    f4.signs.push({ x: 6, y: 9.2, text: '화장실', sub: '서편' });
     furnishRestroom(f4, rWC4W);
 
-    const r31 = makeBoxRoom(f4, { x: 14, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-1반' });
+    const r31 = makeBoxRoom(f4, { x: 22, y: 3, w: 5, h: 10, floor: T.CLASS, label: '3-1반' });
     furnishClassroom(f4, r31);
-    const r32 = makeBoxRoom(f4, { x: 20, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-2반' });
+    const r32 = makeBoxRoom(f4, { x: 27, y: 3, w: 5, h: 10, floor: T.CLASS, label: '3-2반' });
     furnishClassroom(f4, r32);
-    const r33 = makeBoxRoom(f4, { x: 26, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-3반' });
+    const r33 = makeBoxRoom(f4, { x: 32, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-3반' });
     furnishClassroom(f4, r33);
-    const r34 = makeBoxRoom(f4, { x: 32, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-4반' });
+    const r34 = makeBoxRoom(f4, { x: 38, y: 3, w: 6, h: 10, floor: T.CLASS, label: '3-4반' });
     furnishClassroom(f4, r34);
-    const rCar2 = makeBoxRoom(f4, { x: 38, y: 3, w: 6, h: 10, floor: T.MINT, label: '진학지도실 2' });
-    addProp(f4, 39, 5, 'office_desk', true, '3학년 입시와 진학을 돕는 진학지도실 2예요.');
-    addProp(f4, 41, 8, 'bookshelf', true);
+    const rCar2 = makeBoxRoom(f4, {
+      x: 14, y: 17, w: 9, h: 5, floor: T.MINT, label: '진학지도실 2',
+      doorSide: 'north', doorX: 18
+    });
+    addProp(f4, 15, 19, 'office_desk', true, '3학년 입시와 진학을 돕는 진학지도실 2예요.');
+    addProp(f4, 19, 19, 'bookshelf', true);
 
     // Central stairs -> DOWN goes to 3.5F landing ("운동장 가는 길"!)
     addStair(f4, 46, 5, true, 'main_5', 46, 7, 'down', '↑ 본관 5층 중앙 계단');
@@ -2612,7 +2627,7 @@
     const rMulti = makeBoxRoom(f5, {
       x: 15, y: 3, w: 29, h: 10, floor: T.HALL,
       label: '다목적실', subLabel: '내부 사서실 · 도서관 · 소학습실',
-      doorX: 23, doorW: 3
+      doorX: 28, doorW: 3
     });
     // Interior partition dividing eastern inner section as 소학습실 (NO corridor door!)
     fillRect(f5, 34, 4, 9, 8, T.STUDY);
@@ -2870,7 +2885,6 @@
     walkFrame: 0,
     walkTimer: 0,
     stepTimer: 0,
-    name: '양정 탐험가'
   };
 
   let tick = 0;
@@ -2886,30 +2900,38 @@
 
   const SCHOOL_QUIZ_STORAGE_KEY = 'yangjeong-school-structure-quiz-best';
   const SCHOOL_QUIZ_QUESTIONS = [
-    { question: '학교 구조 퀴즈는 어디에서 시작하나요?', options: ['본관 1층 정문', '별관 4층', '지하 매점', '운동장'], answer: '본관 1층 정문' },
-    { question: '행정실과 숙직실은 어떤 관계인가요?', options: ['서로 분리된 별도 공간', '하나의 같은 방', '모두 별관 1층', '둘 다 지하에 있음'], answer: '서로 분리된 별도 공간' },
-    { question: '본관 2층 왼쪽 벽 쪽에 있는 교실 조합은?', options: ['사회교과실·영어교과실 1', '물리학실·생명과학실', '미술실·온라인실', '시청각실·학생회실'], answer: '사회교과실·영어교과실 1' },
-    { question: '본관 2층의 과학실은 무엇인가요?', options: ['화학실·생명과학실', '지구과학실·물리학실', '창의융합형 과학실', '무한상상실·전산실'], answer: '화학실·생명과학실' },
-    { question: '본관 3층에 있는 과학실 조합은?', options: ['지구과학실·물리학실', '화학실·생명과학실', '온라인실·전산실', '창의융합형 과학실·화학실'], answer: '지구과학실·물리학실' },
-    { question: '본관 3층의 학급은 몇 학년 몇 반인가요?', options: ['2-1반부터 2-7반', '1-1반부터 1-7반', '3-1반부터 3-7반', '2-1반부터 2-4반'], answer: '2-1반부터 2-7반' },
-    { question: '본관 4층 교실은 몇 학년인가요?', options: ['3학년', '1학년', '2학년', '전부 별관 학생'], answer: '3학년' },
-    { question: '본관 4층에 있는 상담 공간은?', options: ['상담실(Wee Class)', '사서실', '학생회실', '보건실'], answer: '상담실(Wee Class)' },
-    { question: '본관 5층 다목적실 내부에 있는 공간은?', options: ['사서실·도서관·소학습실', '학생회실·보건실', '화학실·생명과학실', '방송실·전산실'], answer: '사서실·도서관·소학습실' },
-    { question: '본관 5층 미술실은 어느 쪽에 있나요?', options: ['오른쪽 벽 쪽', '왼쪽 계단 아래', '중앙현관 안', '별관 2층'], answer: '오른쪽 벽 쪽' },
-    { question: '별관 1층의 주요 공간은?', options: ['시청각실과 학생회실', '체력단련실과 영재학급', '정독실과 특강의실', '도서관과 사서실'], answer: '시청각실과 학생회실' },
-    { question: '별관 2층의 공간 조합은?', options: ['체력단련실·교원휴게실·영재학급', '시청각실·학생회실·보건실', '정독실·온라인실·미술실', '화학실·물리학실·도서관'], answer: '체력단련실·교원휴게실·영재학급' },
-    { question: '별관 3층 위쪽 벽에 배치된 공간은?', options: ['창의융합형 과학실', '진로활동실', '정독실', '학생회실'], answer: '창의융합형 과학실' },
-    { question: '별관 3층 왼쪽 아래에 있는 공간은?', options: ['진로활동실', '교원휴게실', '시청각실', '도서관'], answer: '진로활동실' },
-    { question: '별관 4층에 남아 있는 교실은?', options: ['정독실(청명관)', '특강의실', '온라인실', '미술실'], answer: '정독실(청명관)' },
-    { question: '지하 1층 매점으로 가는 계단은 어느 쪽인가요?', options: ['본관 동편 계단', '별관 서편 계단', '중앙 계단참', '별관 4층 계단'], answer: '본관 동편 계단' },
-    { question: '운동장으로 연결되는 길은 어디에서 찾을 수 있나요?', options: ['본관 3~4층 중앙 계단참과 구름다리', '본관 1층 정문 아래', '별관 1층 시청각실', '본관 5층 화장실'], answer: '본관 3~4층 중앙 계단참과 구름다리' },
-    { question: '본관 4층에서 별관 4층으로 연결되는 문 이름은?', options: ['登龍門', '중앙현관', '구름다리', '정문'], answer: '登龍門' },
-    { question: '본관과 별관 사이의 일반 연결문은 무엇으로 표시되나요?', options: ['파란 양개문', '빨간 회전문', '엘리베이터 안쪽 문', '운동장 철문'], answer: '파란 양개문' },
-    { question: '본관 1층의 건강 관련 공간은?', options: ['보건실', '사서실', '진학지도실', '생활지도실'], answer: '보건실' },
-    { question: '본관 5층 다목적실 옆 왼쪽 벽에 추가된 공간은?', options: ['화장실', '체력단련실', '교무실', '학생회실'], answer: '화장실' },
-    { question: '학교 구조 퀴즈에서 정답 한 문제의 점수는?', options: ['10점', '5점', '20점', '1점'], answer: '10점' },
-    { question: '학교 구조 퀴즈 한 판의 제한 시간은?', options: ['3분', '1분', '5분', '10분'], answer: '3분' },
-    { question: '본관 2층 왼쪽 교실 아래쪽에 있는 화장실은 누구를 위한 곳인가요?', options: ['남·여 교직원', '방문객 전용', '1학년 학생 전용', '별관 선생님 전용'], answer: '남·여 교직원' }
+    { question: '학교에 들어올 때 이용하는 본관 1층 출입구는 어디인가요?', options: ['중앙현관', '서편 연결문', '동편 계단', '구름다리'], answer: '중앙현관' },
+    { question: '학교 행정 업무를 처리하는 사무실은 본관 1층 어디인가요?', options: ['행정실', '교무실', '교장실', '보건실'], answer: '행정실' },
+    { question: '야간 당직 교직원이 머무는 방의 이름은 무엇인가요?', options: ['숙직실', '행정실', '교장실', '교무실'], answer: '숙직실' },
+    { question: '몸이 아플 때 본관 1층에서 찾아갈 수 있는 곳은 어디인가요?', options: ['보건실', '사서실', '상담실', '학생회실'], answer: '보건실' },
+    { question: '본관 2층 서편의 교과 교실 두 곳은 무엇인가요?', options: ['사회교과실·영어교과실 1', '국어교과실 1·공강실 2', '화학실·생명과학실', '온라인실·생활지도실'], answer: '사회교과실·영어교과실 1' },
+    { question: '본관 2층에서 과학 실험을 하는 교실은 무엇인가요?', options: ['화학실·생명과학실', '지구과학실·물리학실', '창의융합형 과학실·물리학실', '무한상상실·전산실'], answer: '화학실·생명과학실' },
+    { question: '본관 2층에 마련된 교직원용 화장실은 누구를 위한 시설인가요?', options: ['남·여 교직원', '1학년 학생', '운동부 학생', '도서관 방문객'], answer: '남·여 교직원' },
+    { question: '본관 2~4층의 서편 화장실은 안내도에서 어느 구역에 있나요?', options: ['서편(지도 왼쪽)', '동편(지도 오른쪽)', '중앙 계단 안쪽', '별관 1층'], answer: '서편(지도 왼쪽)' },
+    { question: '본관 3층 교실에서 수업하는 학년은 몇 학년인가요?', options: ['2학년', '1학년', '3학년', '1·2학년'], answer: '2학년' },
+    { question: '본관 3층에서 지구와 암석을 공부하는 과학실은 어디인가요?', options: ['지구과학실', '물리학실', '화학실', '생명과학실'], answer: '지구과학실' },
+    { question: '전기와 역학 실험을 할 수 있는 본관 3층 교실은 무엇인가요?', options: ['물리학실', '지구과학실', '화학실', '온라인실'], answer: '물리학실' },
+    { question: '2학년 학생의 진학 상담을 돕는 본관 3층 공간은?', options: ['진학지도실 1', '진학지도실 2', '생활지도실', '상담실'], answer: '진학지도실 1' },
+    { question: '본관 4층 교실에서 주로 수업하는 학년은 몇 학년인가요?', options: ['3학년', '1학년', '2학년', '전 학년'], answer: '3학년' },
+    { question: '학생 상담을 받을 수 있는 본관 4층 공간은 어디인가요?', options: ['상담실(Wee Class)', '보건실', '사서실', '교원휴게실'], answer: '상담실(Wee Class)' },
+    { question: '본관 4층에서 온라인 수업을 진행하는 교실은?', options: ['온라인실', '전산실', '방송실', '멀티미디어실'], answer: '온라인실' },
+    { question: '3학년의 진학 상담을 돕는 본관 4층 공간은?', options: ['진학지도실 2', '진학지도실 1', '상담실', '교무실'], answer: '진학지도실 2' },
+    { question: '본관 5층에서 미술 수업을 하는 교실은 어디인가요?', options: ['미술실', '무한상상실', '온라인실', '시청각실'], answer: '미술실' },
+    { question: '본관 5층 다목적실 안에 있는 공간을 모두 고르면?', options: ['사서실·도서관·소학습실', '교무실·보건실·학생회실', '화학실·생명과학실·물리학실', '방송실·전산실·온라인실'], answer: '사서실·도서관·소학습실' },
+    { question: '도서관에서 책을 빌리고 반납할 때 도움을 받을 수 있는 곳은?', options: ['사서실', '행정실', '교무실', '진학지도실'], answer: '사서실' },
+    { question: '다목적실 안에서 조용히 공부할 수 있도록 마련된 곳은?', options: ['소학습실', '방송실', '숙직실', '체력단련실'], answer: '소학습실' },
+    { question: '별관 1층에서 영상 자료를 보거나 행사를 진행하는 공간은?', options: ['시청각실', '학생회실', '체력단련실', '정독실'], answer: '시청각실' },
+    { question: '학생 자치 활동을 위해 별관 1층에 마련된 곳은?', options: ['학생회실', '교원휴게실', '사서실', '진로활동실'], answer: '학생회실' },
+    { question: '별관 2층에서 운동 기구를 이용할 수 있는 곳은?', options: ['체력단련실', '영재학급', '교원휴게실', '시청각실'], answer: '체력단련실' },
+    { question: '별관 2층에서 교직원이 쉴 수 있는 공간은 어디인가요?', options: ['교원휴게실', '학생회실', '진로활동실', '보건실'], answer: '교원휴게실' },
+    { question: '별관 2층에서 영재 교육을 위해 사용하는 교실은?', options: ['영재학급', '정독실', '창의융합형 과학실', '공강실 3'], answer: '영재학급' },
+    { question: '진로 탐색과 관련된 활동을 하는 별관 3층 공간은?', options: ['진로활동실', '영재학급', '학생회실', '사서실'], answer: '진로활동실' },
+    { question: '여러 과학 분야를 함께 탐구하는 별관 3층 교실은?', options: ['창의융합형 과학실', '지구과학실', '물리학실', '무한상상실'], answer: '창의융합형 과학실' },
+    { question: '별관 4층에서 조용히 책을 읽거나 공부할 수 있는 곳은?', options: ['정독실(청명관)', '시청각실', '다목적실', '교무실'], answer: '정독실(청명관)' },
+    { question: '간식을 살 수 있는 학교 지하 1층 시설은 무엇인가요?', options: ['매점', '도서관', '전산실', '교원휴게실'], answer: '매점' },
+    { question: '본관과 운동장을 이어 주는 통로의 이름은 무엇인가요?', options: ['구름다리', '중앙현관', '서편 연결문', '동편 계단'], answer: '구름다리' },
+    { question: '본관 4층에서 별관 4층으로 건너가는 문에 적힌 이름은?', options: ['登龍門', '중앙현관', '구름다리', '서편 계단'], answer: '登龍門' },
+    { question: '본관과 별관을 오갈 때 이용하는 일반 연결문은 지도에서 어떻게 표시되나요?', options: ['파란 양개문', '운동장 유리문', '중앙 계단', '엘리베이터 문'], answer: '파란 양개문' }
   ];
   const schoolQuiz = {
     running: false,
@@ -3724,7 +3746,6 @@
         drawCharacter(ctx, px, py, player.dir, player.walkFrame, {
           hair: '#1e293b', shirt: '#3b82f6', pants: '#1e3a5f'
         });
-        drawNamePill(ctx, player.name, px, py + 17, '#ffffff');
       }
     });
 
